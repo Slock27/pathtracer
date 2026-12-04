@@ -1,0 +1,19 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build -j
+      - name: Run tests
+        run: ./build/tests
+      - name: Smoke render
+        run: ./build/pathtracer --scene cornell --width 64 --height 64 --spp 8 --out smoke.png --quiet
